@@ -1,0 +1,4 @@
+__pycache__/
+*.pyc
+artifacts/*.png
+artifacts/*.csv

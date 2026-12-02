@@ -1,0 +1,26 @@
+{
+  "parcels": [
+    {"parcel_id": "P01", "destination": "North", "weight": 6, "value": 90, "deadline": 2, "priority": 9},
+    {"parcel_id": "P02", "destination": "East", "weight": 4, "value": 70, "deadline": 1, "priority": 8},
+    {"parcel_id": "P03", "destination": "West", "weight": 5, "value": 55, "deadline": 3, "priority": 6},
+    {"parcel_id": "P04", "destination": "South", "weight": 3, "value": 45, "deadline": 2, "priority": 7},
+    {"parcel_id": "P05", "destination": "Central", "weight": 2, "value": 35, "deadline": 4, "priority": 5},
+    {"parcel_id": "P06", "destination": "Harbour", "weight": 7, "value": 100, "deadline": 5, "priority": 10},
+    {"parcel_id": "P07", "destination": "Airport", "weight": 4, "value": 60, "deadline": 3, "priority": 6}
+  ],
+  "locations": [
+    {"name": "Depot", "x": 0, "y": 0}, {"name": "North", "x": 2, "y": 6},
+    {"name": "East", "x": 6, "y": 2}, {"name": "West", "x": -5, "y": 2},
+    {"name": "South", "x": 1, "y": -5}, {"name": "Central", "x": 1, "y": 1},
+    {"name": "Harbour", "x": 7, "y": -3}, {"name": "Airport", "x": -4, "y": -4}
+  ],
+  "roads": [
+    {"from": "Depot", "to": "Central", "distance": 2}, {"from": "Depot", "to": "North", "distance": 7},
+    {"from": "Depot", "to": "West", "distance": 6}, {"from": "Depot", "to": "South", "distance": 6},
+    {"from": "Central", "to": "North", "distance": 5}, {"from": "Central", "to": "East", "distance": 5},
+    {"from": "Central", "to": "South", "distance": 6}, {"from": "West", "to": "North", "distance": 8},
+    {"from": "West", "to": "Airport", "distance": 6}, {"from": "Airport", "to": "South", "distance": 5},
+    {"from": "South", "to": "Harbour", "distance": 7}, {"from": "East", "to": "Harbour", "distance": 4},
+    {"from": "North", "to": "East", "distance": 6}
+  ]
+}

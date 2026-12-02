@@ -1,0 +1,236 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [5 0 R 7 0 R 9 0 R 11 0 R] /Count 4 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+4 0 obj
+<< /Length 1220 >>
+stream
+BT
+/F1 22 Tf
+0.08 0.20 0.35 rg
+60 750 Td (COURIER PLANNER) Tj
+/F1 10 Tf
+0.25 0.35 0.45 rg
+0 -22 Td (Integrated DSA Capstone Report | December 2026) Tj
+/F1 11 Tf
+0 0 0 rg
+/F1 14 Tf
+0.08 0.20 0.35 rg
+0 -55 Td (Project objective) Tj
+/F1 10 Tf
+0 0 0 rg
+0 -15 Td (An integrated Python application that combines parcel prioritization,) Tj
+0 -15 Td (capacity-constrained package selection, shortest paths, route planning,) Tj
+0 -15 Td (and runtime comparison for a courier delivery trip.) Tj
+0 -14 Td
+/F1 14 Tf
+0.08 0.20 0.35 rg
+0 -138 Td (Submission contents) Tj
+/F1 10 Tf
+0 0 0 rg
+0 -15 Td (Source: courier_planner.py) Tj
+0 -15 Td (Dataset: data/sample_dataset.json) Tj
+0 -15 Td (Tests: tests/test_courier_planner.py) Tj
+0 -15 Td (Evidence: artifacts/runtime_chart.csv \(fallback benchmark data\)) Tj
+0 -14 Td
+/F1 14 Tf
+0.08 0.20 0.35 rg
+0 -236 Td (Phase coverage) Tj
+/F1 10 Tf
+0 0 0 rg
+0 -15 Td (Phase 1  Problem design and algorithm selection) Tj
+0 -15 Td (Phase 2  Parcel sorting and 0/1 knapsack packing) Tj
+0 -15 Td (Phase 3  Dijkstra shortest paths and nearest-neighbour route) Tj
+0 -15 Td (Phase 4  Runtime benchmarking and comparison) Tj
+0 -15 Td (Phase 5  Demonstration, documentation, and tests) Tj
+0 -14 Td
+ET
+endstream
+endobj
+5 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents 4 0 R >>
+endobj
+6 0 obj
+<< /Length 1472 >>
+stream
+BT
+/F1 22 Tf
+0.08 0.20 0.35 rg
+60 750 Td (SYSTEM DESIGN) Tj
+/F1 10 Tf
+0.25 0.35 0.45 rg
+0 -22 Td (Data model and algorithm pipeline) Tj
+/F1 11 Tf
+0 0 0 rg
+/F1 14 Tf
+0.08 0.20 0.35 rg
+0 -55 Td (Data model) Tj
+/F1 10 Tf
+0 0 0 rg
+0 -15 Td (Parcel: ID, destination, weight, value, deadline, and priority.) Tj
+0 -15 Td (Location: named graph vertex with x/y coordinates for the dataset.) Tj
+0 -15 Td (Road: undirected positive-weight edge between two locations.) Tj
+0 -15 Td (The JSON dataset keeps inputs separate from algorithm code.) Tj
+0 -14 Td
+/F1 14 Tf
+0.08 0.20 0.35 rg
+0 -153 Td (Integrated pipeline) Tj
+/F1 10 Tf
+0 0 0 rg
+0 -15 Td (1. Load parcels, locations, and roads from the sample dataset.) Tj
+0 -15 Td (2. Merge-sort parcels by earliest deadline, then highest priority.) Tj
+0 -15 Td (3. Use dynamic programming to maximize priority within capacity 15.) Tj
+0 -15 Td (4. Build the road graph and calculate shortest paths with Dijkstra.) Tj
+0 -15 Td (5. Visit selected destinations using nearest-neighbour TSP approximation.) Tj
+0 -15 Td (6. Benchmark sorting and packing as the parcel count increases.) Tj
+0 -14 Td
+/F1 14 Tf
+0.08 0.20 0.35 rg
+0 -281 Td (Design rationale) Tj
+/F1 10 Tf
+0 0 0 rg
+0 -15 Td (The selected techniques are deterministic, explainable, and appropriate) Tj
+0 -15 Td (for a teaching-scale courier planner. The route heuristic is practical,) Tj
+0 -15 Td (but is explicitly documented as an approximation rather than an optimum.) Tj
+0 -14 Td
+ET
+endstream
+endobj
+7 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents 6 0 R >>
+endobj
+8 0 obj
+<< /Length 1402 >>
+stream
+BT
+/F1 22 Tf
+0.08 0.20 0.35 rg
+60 750 Td (ALGORITHMS AND RESULTS) Tj
+/F1 10 Tf
+0.25 0.35 0.45 rg
+0 -22 Td (Correctness evidence from the sample scenario) Tj
+/F1 11 Tf
+0 0 0 rg
+/F1 14 Tf
+0.08 0.20 0.35 rg
+0 -55 Td (Parcel prioritization) Tj
+/F1 10 Tf
+0 0 0 rg
+0 -15 Td (Ordering key: \(deadline ascending, priority descending, parcel ID\).) Tj
+0 -15 Td (This makes urgent parcels appear first while preserving deterministic ties.) Tj
+0 -14 Td
+/F1 14 Tf
+0.08 0.20 0.35 rg
+0 -123 Td (Packing plan) Tj
+/F1 10 Tf
+0 0 0 rg
+0 -15 Td (Vehicle capacity: 15 weight units.) Tj
+0 -15 Td (The 0/1 knapsack DP table evaluates each parcel at every remaining capacity.) Tj
+0 -15 Td (The selected set maximizes total priority without exceeding the capacity.) Tj
+0 -15 Td (Backtracking through the table reconstructs the selected parcel list.) Tj
+0 -14 Td
+/F1 14 Tf
+0.08 0.20 0.35 rg
+0 -221 Td (Route planning) Tj
+/F1 10 Tf
+0 0 0 rg
+0 -15 Td (Dijkstra supplies the shortest path between the current stop and candidates.) Tj
+0 -15 Td (Nearest-neighbour chooses the closest unvisited selected destination.) Tj
+0 -15 Td (The final route returns to Depot, making the trip operationally complete.) Tj
+0 -14 Td
+/F1 14 Tf
+0.08 0.20 0.35 rg
+0 -304 Td (Validation) Tj
+/F1 10 Tf
+0 0 0 rg
+0 -15 Td (Unit tests cover sorting order, knapsack optimality, shortest paths,) Tj
+0 -15 Td (and depot-return route structure.) Tj
+0 -14 Td
+ET
+endstream
+endobj
+9 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents 8 0 R >>
+endobj
+10 0 obj
+<< /Length 1497 >>
+stream
+BT
+/F1 22 Tf
+0.08 0.20 0.35 rg
+60 750 Td (PERFORMANCE AND EXECUTION) Tj
+/F1 10 Tf
+0.25 0.35 0.45 rg
+0 -22 Td (Complexity summary and reproducible run steps) Tj
+/F1 11 Tf
+0 0 0 rg
+/F1 14 Tf
+0.08 0.20 0.35 rg
+0 -55 Td (Complexity summary) Tj
+/F1 10 Tf
+0 0 0 rg
+0 -15 Td (Merge sort: O\(n log n\) time, O\(n\) space.) Tj
+0 -15 Td (0/1 knapsack: O\(nC\) time and O\(nC\) space.) Tj
+0 -15 Td (Dijkstra with array selection: O\(V^2 + E\) time.) Tj
+0 -15 Td (Nearest-neighbour tour: O\(k\(V^2 + E\)\) time for k stops.) Tj
+0 -14 Td
+/F1 14 Tf
+0.08 0.20 0.35 rg
+0 -153 Td (Recorded benchmark data) Tj
+/F1 10 Tf
+0 0 0 rg
+0 -15 Td (Parcels       Merge sort \(ms\)       Knapsack \(ms\)) Tj
+0 -15 Td (10            0.0396                0.4191) Tj
+0 -15 Td (25            0.1264                0.1055) Tj
+0 -15 Td (50            0.1537                0.2975) Tj
+0 -15 Td (100           0.4430                1.0854) Tj
+0 -15 Td (200           0.4961                3.4299) Tj
+0 -14 Td
+/F1 14 Tf
+0.08 0.20 0.35 rg
+0 -281 Td (Execution steps) Tj
+/F1 10 Tf
+0 0 0 rg
+0 -15 Td (python courier_planner.py demo) Tj
+0 -15 Td (python -m unittest discover -s tests -v) Tj
+0 -15 Td (Optional chart dependency: python -m pip install -r requirements.txt) Tj
+0 -14 Td
+/F1 14 Tf
+0.08 0.20 0.35 rg
+0 -364 Td (Future improvements) Tj
+/F1 10 Tf
+0 0 0 rg
+0 -15 Td (Use a priority queue for Dijkstra, add vehicle volume constraints,) Tj
+0 -15 Td (compare against 2-opt or exact TSP on small graphs, and add a GUI.) Tj
+0 -14 Td
+ET
+endstream
+endobj
+11 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents 10 0 R >>
+endobj
+xref
+0 12
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000134 00000 n 
+0000000204 00000 n 
+0000001476 00000 n 
+0000001602 00000 n 
+0000003126 00000 n 
+0000003252 00000 n 
+0000004706 00000 n 
+0000004832 00000 n 
+0000006382 00000 n 
+trailer
+<< /Size 12 /Root 1 0 R >>
+startxref
+6510
+%%EOF
